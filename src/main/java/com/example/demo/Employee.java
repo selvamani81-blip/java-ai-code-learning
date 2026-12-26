@@ -1,5 +1,7 @@
 package com.example.demo;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+
 public class Employee {
 
 	private int empId;
@@ -9,6 +11,10 @@ public class Employee {
 	private String department;
 	private int year;
 	private double salary;
+
+	@JsonCreator
+	public Employee() {
+	}
 
 	public Employee(int empId, String name, int age, String gender, String department, int year, double salary) {
 
