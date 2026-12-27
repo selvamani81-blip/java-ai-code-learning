@@ -145,4 +145,30 @@ public class OwaspTop3Vulnerabilities {
             return users;
         }
     }
+    /**
+     * A03:2021 - Injection (SQL Injection)
+     *
+     * VULNERABLE: User input is concatenated directly into SQL.
+     * This can allow an attacker to manipulate the SQL query.
+     */
+    public static List<User> findUserByNameVulnerableNew(
+            Connection connection, String userName) throws SQLException {
+
+        String sql = "SELECT username, email FROM users WHERE username = '"
+                + userName + "'";
+
+        try (java.sql.Statement statement = connection.createStatement();
+             ResultSet resultSet = statement.executeQuery(sql)) {
+
+            List<User> users = new ArrayList<>();
+
+            while (resultSet.next()) {
+                users.add(new User(
+                        resultSet.getString("username"),
+                        resultSet.getString("email")));
+            }
+
+            return users;
+        }
+    }
 }
