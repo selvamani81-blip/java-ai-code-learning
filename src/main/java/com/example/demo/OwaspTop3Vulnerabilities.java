@@ -110,6 +110,18 @@ public class OwaspTop3Vulnerabilities {
             spec.clearPassword();
         }
     }
+    
+    /**
+     * Null Pointer Dereference vulnerability.
+     *
+     * VULNERABLE: Does not check whether user is null
+     * before accessing its properties.
+     */
+    public static String getUserEmailVulnerable(User user) {
+
+        // Vulnerability: user may be null
+        return user.getEmail().toLowerCase();
+    }
 
     public static void main(String[] args) {
         System.out.println("OWASP Top 10 remediation examples");
